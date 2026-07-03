@@ -48,7 +48,6 @@ namespace SecureAccount
                             break;
                         case MenuAction.Exit:
                             isAccountChanging = false;
-                            Console.WriteLine("Спасибо за использование нашей программы!");
                             break;
                         default:
                             Console.WriteLine("Действия под таким номером нет!");
@@ -63,7 +62,28 @@ namespace SecureAccount
                 Console.WriteLine();
             }
 
+            Console.WriteLine("Спасибо за использование нашей программы!");
             Console.ReadKey();
+        }
+
+        private (bool, decimal) GetNumberFromUser()
+        {
+            Console.Write("Введите число: ");
+            string userNumberText = Console.ReadLine()?.Trim();
+            bool isUserNumberValid = decimal.TryParse(userNumberText, out decimal userNumber);
+
+            if (!isUserNumberValid)
+            {
+                Console.WriteLine("Вы ввели некорректное число!");
+
+                decimal valueDefault = 0;
+
+                return (isUserNumberValid, valueDefault);
+            }
+
+            userNumber = Math.Round(userNumber, 2);
+
+            return (isUserNumberValid, userNumber);
         }
     }
 }

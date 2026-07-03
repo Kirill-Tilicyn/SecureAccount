@@ -49,27 +49,5 @@ namespace SecureAccount
         {
             Console.WriteLine($"Ваш баланс: {_balance}");
         }
-
-        private (bool, decimal) GetNumberFromUser()
-        {
-            Console.Write("Введите число: ");
-            string userNumberText = Console.ReadLine()?.Trim();
-            bool isUserNumberValid = decimal.TryParse(userNumberText, out decimal userNumber);
-
-            if (isUserNumberValid)
-            {
-                userNumber = Math.Round(userNumber, 2);
-
-                return (isUserNumberValid, userNumber);
-            }
-            else
-            {
-                Console.WriteLine("Вы ввели некорректное число!");
-            }
-
-            decimal valueDefault = 0;
-
-            return (isUserNumberValid, valueDefault);
-        }
     }
 }

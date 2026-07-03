@@ -4,7 +4,7 @@ namespace SecureAccount
 {
     internal class Program
     {
-        public enum MenuAction
+        private enum MenuAction
         {
             Deposit = 1,
             Withdraw = 2,
@@ -12,7 +12,7 @@ namespace SecureAccount
             Exit = 4
         }
 
-        static void Main(string[] args)
+        public static void Main(string[] args)
         {
             BankAccount account = new BankAccount();
 

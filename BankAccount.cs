@@ -11,43 +11,31 @@ namespace SecureAccount
             _balance = 0;
         }
 
-        public void Deposit()
+        public bool Deposit(decimal userNumber)
         {
-            (bool isUserNumberValid, decimal userNumber) operation = GetNumberFromUser();
-
-            if (operation.isUserNumberValid)
+            if (userNumber <= 0)
             {
-                if (operation.userNumber > 0)
-                {
-                    _balance += operation.userNumber;
-                }
-                else
-                {
-                    Console.WriteLine($"Невозможно пополнить баланс на сумму: {operation.userNumber}");
-                }
+                return false;
             }
+
+            _balance += userNumber;
+            return true;
         }
 
-        public void Withdraw()
+        public bool Withdraw(decimal userNumber)
         {
-            (bool isUserNumberValid, decimal userNumber) operation = GetNumberFromUser();
-
-            if (operation.isUserNumberValid)
+            if (_balance <= userNumber && userNumber <= 0)
             {
-                if (_balance >= operation.userNumber && operation.userNumber >= 0)
-                {
-                    _balance -= operation.userNumber;
-                }
-                else
-                {
-                    Console.WriteLine($"Невозможно снять: {operation.userNumber}");
-                }
+                return false;
             }
+
+            _balance -= userNumber;
+            return true;
         }
 
-        public void ShowBalance()
+        public string ShowBalance()
         {
-            Console.WriteLine($"Ваш баланс: {_balance}");
+            return $"Ваш баланс: {_balance}";
         }
     }
 }

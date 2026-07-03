@@ -31,20 +31,35 @@ namespace SecureAccount
 
                 Console.WriteLine();
 
+                MenuAction selectedAction = (MenuAction)userNumber;
+
+                (bool isUserNumberValid, decimal userNumber) operation = GetNumberFromUser();
+
+                if (selectedAction == MenuAction.Deposit || selectedAction == MenuAction.Withdraw)
+                {
+                    if (operation.isUserNumberValid == false)
+                    {
+                        Console.WriteLine("Введенное вами число не распознано!");
+                        Console.WriteLine("Выполнение действия отменено!");
+
+                        isUserNumberValid = operation.isUserNumberValid;
+                    }
+                }
+
                 if (isUserNumberValid)
                 {
-                    MenuAction selectedAction = (MenuAction)userNumber;
+                    bool hasOperationPerformed = false;
 
                     switch (selectedAction)
                     {
                         case MenuAction.Deposit:
-                            account.Deposit();
+                            hasOperationPerformed = account.Deposit(operation.userNumber);
                             break;
                         case MenuAction.Withdraw:
-                            account.Withdraw();
+                            hasOperationPerformed = account.Withdraw(operation.userNumber);
                             break;
                         case MenuAction.ShowBalance:
-                            account.ShowBalance();
+                            string balanceInfo = account.ShowBalance();
                             break;
                         case MenuAction.Exit:
                             isAccountChanging = false;
@@ -66,16 +81,14 @@ namespace SecureAccount
             Console.ReadKey();
         }
 
-        private (bool, decimal) GetNumberFromUser()
+        public static (bool, decimal) GetNumberFromUser()
         {
             Console.Write("Введите число: ");
             string userNumberText = Console.ReadLine()?.Trim();
             bool isUserNumberValid = decimal.TryParse(userNumberText, out decimal userNumber);
 
-            if (!isUserNumberValid)
+            if (isUserNumberValid == false)
             {
-                Console.WriteLine("Вы ввели некорректное число!");
-
                 decimal valueDefault = 0;
 
                 return (isUserNumberValid, valueDefault);

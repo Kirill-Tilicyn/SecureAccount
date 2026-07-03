@@ -6,6 +6,11 @@ namespace SecureAccount
     {
         private decimal _balance;
 
+        public BankAccount()
+        {
+            _balance = 0;
+        }
+
         public void Deposit()
         {
             (bool isUserNumberValid, decimal userNumber) operation = GetNumberFromUser();

@@ -33,33 +33,36 @@ namespace SecureAccount
 
                 MenuAction selectedAction = (MenuAction)userNumber;
 
-                (bool isUserNumberValid, decimal userNumber) operation = GetNumberFromUser();
+                (bool isNumberValid, decimal number) operation = (false, 0M);
 
                 if (selectedAction == MenuAction.Deposit || selectedAction == MenuAction.Withdraw)
                 {
-                    if (operation.isUserNumberValid == false)
+                    operation = GetNumberFromUser();
+
+                    if (operation.isNumberValid == false)
                     {
                         Console.WriteLine("Введенное вами число не распознано!");
                         Console.WriteLine("Выполнение действия отменено!");
 
-                        isUserNumberValid = operation.isUserNumberValid;
+                        isUserNumberValid = operation.isNumberValid;
                     }
                 }
 
                 if (isUserNumberValid)
                 {
                     bool hasOperationPerformed = false;
+                    string balanceInfo = "";
 
                     switch (selectedAction)
                     {
                         case MenuAction.Deposit:
-                            hasOperationPerformed = account.Deposit(operation.userNumber);
+                            hasOperationPerformed = account.Deposit(operation.number);
                             break;
                         case MenuAction.Withdraw:
-                            hasOperationPerformed = account.Withdraw(operation.userNumber);
+                            hasOperationPerformed = account.Withdraw(operation.number);
                             break;
                         case MenuAction.ShowBalance:
-                            string balanceInfo = account.ShowBalance();
+                            balanceInfo = account.ShowBalance();
                             break;
                         case MenuAction.Exit:
                             isAccountChanging = false;
@@ -67,6 +70,22 @@ namespace SecureAccount
                         default:
                             Console.WriteLine("Действия под таким номером нет!");
                             break;
+                    }
+
+                    if (selectedAction == MenuAction.Deposit || selectedAction == MenuAction.Withdraw)
+                    {
+                        if (hasOperationPerformed)
+                        {
+                            Console.WriteLine("Операция выполнена успешно!");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Операция не выполнена!");
+                        }
+                    }
+                    else if (selectedAction == MenuAction.ShowBalance)
+                    {
+                        Console.WriteLine(balanceInfo);
                     }
                 }
                 else
